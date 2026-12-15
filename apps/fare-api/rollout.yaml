@@ -4,7 +4,7 @@ metadata:
   name: fare-api
   namespace: fareops
 spec:
-  replicas: 3
+  # replicas: owned by the HorizontalPodAutoscaler in hpa.yaml (3-6 pods), not by Git
   revisionHistoryLimit: 3
   selector:
     matchLabels: {app: fare-api}

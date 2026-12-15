@@ -4,3 +4,4 @@ resources:
   - namespaces.yaml
   - argo-rollouts
   - monitoring
+  - logging

@@ -1,0 +1,30 @@
+# Ships FareOps application logs to Logstash (ELK stack from fareops/infra/elk, Docker
+# Compose on the Colima host; k3d resolves host.k3d.internal to that host).
+filebeat.inputs:
+  - type: filestream
+    id: fareops-containers
+    paths:
+      - /var/log/containers/*_fareops_*.log
+    prospector.scanner.symlinks: true
+    parsers:
+      - container: {stream: all, format: auto}
+    fields: {log_type: container}
+    processors:
+      - add_kubernetes_metadata:
+          host: ${NODE_NAME}
+          matchers:
+            - logs_path:
+                logs_path: /var/log/containers/
+
+  - type: filestream
+    id: fareops-inference
+    paths:
+      - /mnt/fareops-data/inference-logs/*.csv
+    fields: {log_type: inference}
+
+output.logstash:
+  hosts: ["host.k3d.internal:5044"]
+  backoff.max: 60s
+
+logging.level: warning
+http.enabled: false
