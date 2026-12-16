@@ -18,7 +18,7 @@ spec:
       securityContext: {runAsNonRoot: true, runAsUser: 10001}
       containers:
         - name: fare-api
-          image: ghcr.io/nikunj169/fareops-fare-api:cba13c0 # fareops:fare-api-image
+          image: ghcr.io/nikunj169/fareops-fare-api:f5ba26b # fareops:fare-api-image
           ports:
             - {containerPort: 8000, name: http}
           env:
