@@ -9,7 +9,7 @@ reconciles this repository; nothing here is applied with `kubectl apply` by hand
   (Prometheus, Alertmanager, Grafana) with memory caps for an 8 GB laptop, and
   `logging/`: a Filebeat DaemonSet that ships fareops pod logs and the labelled
   inference log to Logstash (ELK stack in `fareops/infra/elk`, Docker Compose)
-- `apps/` — storage, MLflow, fare-api (Argo Rollouts canary, scaled 3–6 pods by a
+- `apps/` — storage, MLflow, fare-api (Argo Rollouts canary, scaled 3–4 pods by a
   HorizontalPodAutoscaler on CPU), loop-controller, trainer Jobs
 
 Writers: the CI deploy job — Jenkins (Docker Hub images) or GitHub Actions (GHCR

@@ -1,4 +1,4 @@
-# Scales the Argo Rollout (not a Deployment) on CPU. metrics-server ships with k3s.
+# Scales the Argo Rollout (not a Deployment) on CPU, 3-4 pods. metrics-server ships with k3s.
 # Argo Rollouts keeps the canary weights (33% / 66% / 100%) proportional at any replica count.
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
@@ -11,7 +11,7 @@ spec:
     kind: Rollout
     name: fare-api
   minReplicas: 3
-  maxReplicas: 6
+  maxReplicas: 4  # 8 GB laptop: each extra pod costs ~95 MiB; 3 -> 4 still demonstrates scale-out
   metrics:
     - type: Resource
       resource:
