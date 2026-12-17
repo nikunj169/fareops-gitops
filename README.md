@@ -16,3 +16,4 @@ Writers: the CI deploy job — Jenkins (Docker Hub images) or GitHub Actions (GH
 images), one of the two at a time — for image tags, the trainer (MODEL_VERSION on
 model registration) and loop-controller (revert on failed canary). Everyone else
 should open a pull request.
+Contributor: Akshat Tyagi
