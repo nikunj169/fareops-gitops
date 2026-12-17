@@ -23,11 +23,12 @@ spec:
               valueFrom: {secretKeyRef: {name: grafana-admin, key: admin-password}}
             - {name: GF_ANALYTICS_REPORTING_ENABLED, value: "false"}
             - {name: GF_ANALYTICS_CHECK_FOR_UPDATES, value: "false"}
+            - {name: GF_PLUGINS_PREINSTALL_DISABLED, value: "true"}  # no background plugin downloads at start-up
           readinessProbe:
             httpGet: {path: /api/health, port: 3000}
           resources:
             requests: {cpu: 50m, memory: 96Mi}
-            limits: {cpu: 500m, memory: 256Mi}
+            limits: {cpu: 500m, memory: 512Mi}  # 256Mi was OOMKilled when the dashboard loaded
           volumeMounts:
             - {name: datasources, mountPath: /etc/grafana/provisioning/datasources}
             - {name: provider, mountPath: /etc/grafana/provisioning/dashboards}
